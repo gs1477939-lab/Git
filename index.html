@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Canal - Crescimento Digital</title>
+    <style>
+        /* Reset e estilo global */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #0f0f0f;
+            color: #fff;
+            line-height: 1.6;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Cabeçalho */
+        header {
+            background: linear-gradient(90deg, #ff0000, #ff5e00);
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 5px solid #fff;
+        }
+        header h1 {
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+        }
+
+        /* Seção de vídeos */
+        .videos {
+            padding: 40px 0;
+        }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .video-card {
+            background: #1c1c1c;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255, 94, 0, 0.3);
+        }
+        .video-card iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+        .video-info {
+            padding: 15px;
+        }
+        .video-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #ff5e00;
+        }
+        .video-info p {
+            color: #ccc;
+        }
+
+        /* Chamada para ação (CTA) */
+        .cta {
+            text-align: center;
+            padding: 40px 0;
+            background: #1c1c1c;
+            margin: 40px 0;
+            border-radius: 10px;
+        }
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: #ff5e00;
+        }
+        .cta button {
+            background: #ff0000;
+            color: #fff;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+        .cta button:hover {
+            background: #ff5e00;
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            background: #000;
+            margin-top: 40px;
+        }
+        footer p {
+            font-size: 0.9rem;
+            color: #ccc;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabeçalho -->
+    <header>
+        <div class="container">
+            <h1>🎬 Meu Canal de Vídeos</h1>
+            <p>Compartilhe e cresça comigo! Inscreva-se e apoie o canal.</p>
+        </div>
+    </header>
+
+    <!-- Seção de Vídeos -->
+    <section class="videos container">
+        <h2>Últimos Vídeos</h2>
+        <div class="video-grid">
+            <!-- Vídeo 1 -->
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_1" frameborder="0" allowfullscreen></iframe>
+                <div class="video-info">
+                    <h3>Título do Vídeo 1</h3>
+                    <p>Descrição breve do vídeo. Não esqueça de curtir e compartilhar!</p>
+                </div>
+            </div>
+            <!-- Vídeo 2 -->
+            <div class="video-card">
+                <iframe src="https://www.youtube.com/embed/VIDEO_ID_2" frameborder="0" allowfullscreen></iframe>
+                <div class="video-info">
+                    <h3>Título do Vídeo 2</h3>
+                    <p>Descrição breve do vídeo. Deixe seu comentário!</p>
+                </div>
+            </div>
+            <!-- Adicione mais vídeos aqui -->
+        </div>
+    </section>
+
+    <!-- Chamada para Ação -->
+    <section class="cta container">
+        <h2>🔥 Ajuda aí, me segue nas redes!</h2>
+        <p>Compartilhe este site para ajudar o canal a crescer.</p>
+        <button onclick="shareSite()">Compartilhar Agora</button>
+    </section>
+
+    <!-- Rodapé -->
+    <footer>
+        <div class="container">
+            <p>© 2025 Meu Canal. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Função para compartilhar o site
+        function shareSite() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Confira este canal incrível!',
+                    url: window.location.href
+                })
+                .then(() => console.log('Compartilhado com sucesso!'))
+                .catch((error) => console.error('Erro ao compartilhar:', error));
+            } else {
+                alert('Copie o link e compartilhe manualmente: ' + window.location.href);
+            }
+        }
+
+        // Adicione aqui seus IDs de vídeo do YouTube
+        const videos = [
+            { id: 'VIDEO_ID_1', title: 'Título 1', description: 'Descrição 1' },
+            { id: 'VIDEO_ID_2', title: 'Título 2', description: 'Descrição 2' },
+            // Adicione mais vídeos conforme necessário
+        ];
+
+        // Atualiza a seção de vídeos dinamicamente
+        function loadVideos() {
+            const videoGrid = document.querySelector('.video-grid');
+            videoGrid.innerHTML = ''; // Limpa o conteúdo existente
+
+            videos.forEach(video => {
+                const videoCard = `
+                    <div class="video-card">
+                        <iframe src="https://www.youtube.com/embed/${video.id}" frameborder="0" allowfullscreen></iframe>
+                        <div class="video-info">
+                            <h3>${video.title}</h3>
+                            <p>${video.description}</p>
+                        </div>
+                    </div>
+                `;
+                videoGrid.innerHTML += videoCard;
+            });
+        }
+
+        // Carrega os vídeos quando a página é aberta
+        window.onload = loadVideos;
+    </script>
+</body>
+</html>
